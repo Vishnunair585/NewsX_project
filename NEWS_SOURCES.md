@@ -21,6 +21,17 @@ adding your own keys, and restarting the server:
 | `NEWSAPI_API_KEY` | [NewsAPI](https://newsapi.org/docs/endpoints/everything) |
 | `MEDIASTACK_API_KEY` | [Mediastack](https://mediastack.com/documentation) |
 
+These credentials must be issued by the respective providers; NewsX does not
+ship shared or hard-coded API keys. Keep `.env.local` server-side and out of
+version control. Providers without a configured key are skipped, while the
+public RSS and DataCube feeds continue to supply stories.
+
+Publisher thumbnails are used when available. If a source has no usable image
+or the image fails to load, NewsX renders a distinct local editorial
+illustration from the story label and category. This fallback needs no image
+service, API key, or external image request, and is illustrative rather than a
+photograph of the reported event.
+
 Cross-coverage is a signal that multiple feeds and publisher domains report a
 similar headline; it is not proof that the claim is true, nor does it detect
 coordinated or syndicated reporting. Single-publisher stories remain visible
