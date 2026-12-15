@@ -37,17 +37,17 @@
 
 .dark {
   color-scheme: dark;
-  --bg: 5 10 15;
-  --surface: 9 17 23;
-  --surface-hover: 14 28 36;
-  --surface-muted: 7 13 19;
-  --ink: 226 240 243;
-  --ink-muted: 147 170 176;
-  --hairline: 21 43 51;
-  --line: 31 64 73;
-  --brand: 54 220 246;
-  --brand-hover: 22 190 218;
-  --brand-soft: 8 42 52;
+  --bg: 18 18 16;
+  --surface: 30 29 27;
+  --surface-hover: 38 36 33;
+  --surface-muted: 38 36 33;
+  --ink: 242 241 238;
+  --ink-muted: 169 166 159;
+  --hairline: 51 49 45;
+  --line: 67 64 59;
+  --brand: 224 82 86;
+  --brand-hover: 237 105 109;
+  --brand-soft: 59 32 34;
 }
 
 html,
@@ -65,7 +65,7 @@ body {
 html.dark body {
   background:
     radial-gradient(ellipse at 50% -20rem, rgb(var(--brand) / 0.1), transparent 55%),
-    linear-gradient(180deg, #050a0f 0%, #071018 48%, #050a0f 100%);
+    linear-gradient(180deg, #121210 0%, #1a1917 48%, #121210 100%);
   background-attachment: fixed;
 }
 
@@ -199,7 +199,7 @@ html.dark {
   border-color: rgb(var(--brand) / 0.16);
   background:
     radial-gradient(ellipse at 83% 0%, rgb(var(--brand) / 0.12), transparent 43%),
-    linear-gradient(120deg, rgb(8 18 24 / 0.96), rgb(6 13 19 / 0.92));
+    linear-gradient(120deg, rgb(var(--surface) / 0.96), rgb(var(--bg) / 0.92));
   box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
 }
 
@@ -258,7 +258,7 @@ html.dark {
 .newsx-featured {
   position: relative;
   isolation: isolate;
-  background: #071018;
+  background: rgb(var(--surface));
 }
 
 .newsx-featured::before {
@@ -357,21 +357,21 @@ html.dark {
 
 .dark .newsx-header {
   border-color: rgb(var(--brand) / 0.16);
-  background: rgb(5 10 15 / 0.82);
+  background: rgb(var(--bg) / 0.88);
   box-shadow: 0 8px 26px rgb(0 0 0 / 0.16);
 }
 
 .dark .newsx-ticker {
-  background: rgb(7 14 20 / 0.86);
+  background: rgb(var(--surface) / 0.9);
 }
 
 .dark .newsx-search {
-  background: linear-gradient(110deg, rgb(9 19 26 / 0.96), rgb(6 13 19 / 0.96));
+  background: linear-gradient(110deg, rgb(var(--surface) / 0.96), rgb(var(--bg) / 0.96));
   box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
 }
 
 .dark .newsx-source-card {
-  background: linear-gradient(110deg, rgb(9 19 26 / 0.96), rgb(6 13 19 / 0.96));
+  background: linear-gradient(110deg, rgb(var(--surface) / 0.96), rgb(var(--bg) / 0.96));
 }
 
 .dark .newsx-category-nav {
@@ -392,7 +392,7 @@ html.dark {
 
 .dark .newsx-dimension-card {
   background:
-    linear-gradient(145deg, rgb(10 20 27 / 0.98), rgb(7 14 20 / 0.98));
+    linear-gradient(145deg, rgb(var(--surface) / 0.98), rgb(var(--surface-muted) / 0.98));
   box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
 }
 
@@ -587,11 +587,6 @@ html.dark {
 
 .font-editorial {
   font-family: Georgia, "Times New Roman", serif;
-}
-
-.dark .font-editorial {
-  font-family: "Arial Narrow", "Bahnschrift", "DIN Alternate", ui-sans-serif, sans-serif;
-  letter-spacing: 0.005em;
 }
 
 .tracking-tightish {

@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 import {
+  Bot,
   BrainCircuit,
+  Cloud,
   Cpu,
+  Database,
+  FlaskConical,
+  ShieldCheck,
+  TrendingUp,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/news";
@@ -58,7 +65,10 @@ export function SafeImage({
 }
 
 function Fallback({ category, alt }: { category: Category; alt: string }) {
-  const Icon = category === "AI" ? BrainCircuit : Cpu;
+  const storyTitle = alt
+    .replace(/^(?:AI|Technology) editorial illustration for:\s*/i, "")
+    .trim();
+  const Icon = thumbnailIcon(category, storyTitle);
   const palettes = [
     { background: "#f0e5dc", accent: "#d94e40", detail: "#edb58e" },
     { background: "#e5eceb", accent: "#39717a", detail: "#9bc5bd" },
@@ -74,7 +84,7 @@ function Fallback({ category, alt }: { category: Category; alt: string }) {
   return (
     <div
       role="img"
-      aria-label={`${category} editorial illustration${alt ? ` for ${alt}` : ""}`}
+      aria-label={`${category} editorial illustration${storyTitle ? ` for ${storyTitle}` : ""}`}
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
       style={{ backgroundColor: palette.background }}
     >
@@ -113,17 +123,52 @@ function Fallback({ category, alt }: { category: Category; alt: string }) {
         />
       </svg>
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-white/10" />
+      <div
+        className="relative mb-8 flex h-24 w-24 items-center justify-center rounded-full border bg-white/70 shadow-card backdrop-blur"
+        style={{
+          color: palette.accent,
+          borderColor: `${palette.accent}55`,
+        }}
+        aria-hidden="true"
+      >
+        <Icon className="h-12 w-12" strokeWidth={1.4} />
+      </div>
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-ink backdrop-blur">
+        <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#1E1D1B] backdrop-blur">
           <Icon className="h-3 w-3" aria-hidden="true" />
           {category} · NewsX
         </span>
-        {alt ? (
+        {storyTitle ? (
           <p className="line-clamp-2 max-w-xl font-editorial text-base leading-tight text-white drop-shadow sm:text-lg">
-            {alt}
+            {storyTitle}
           </p>
         ) : null}
       </div>
     </div>
   );
+}
+
+function thumbnailIcon(category: Category, title: string): LucideIcon {
+  if (/\b(breach|cyber|hack|security|vulnerabilit|phishing)\b/i.test(title)) {
+    return ShieldCheck;
+  }
+  if (/\b(robot|robotics|driverless|autonomous|self-driving)\b/i.test(title)) {
+    return Bot;
+  }
+  if (/\b(chip|gpu|semiconductor|silicon|processor)\b/i.test(title)) {
+    return Cpu;
+  }
+  if (/\b(cloud|data cent(?:er|re)|outage|server)\b/i.test(title)) {
+    return Cloud;
+  }
+  if (/\b(fund|raises?|valuation|investment|startup|acquisition)\b/i.test(title)) {
+    return TrendingUp;
+  }
+  if (/\b(research|study|scientist|paper|experiment)\b/i.test(title)) {
+    return FlaskConical;
+  }
+  if (/\b(database|data|storage|analytics)\b/i.test(title)) {
+    return Database;
+  }
+  return category === "AI" ? BrainCircuit : Cpu;
 }
